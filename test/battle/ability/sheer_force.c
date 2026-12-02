@@ -421,6 +421,10 @@ static inline bool32 IgnoreMoveForSheerForceBoost(enum Move move)
 static inline bool32 IsMoveSheerForceBoosted(enum Move move)
 {
     switch (move) {
+        // Each Saltglass signature move has a removable secondary effect.
+        case MOVE_GALENA_SHEAR:
+        case MOVE_SLAG_VENT:
+        case MOVE_TRUST_SURGE:
         case MOVE_AIR_SLASH:
         case MOVE_ANCIENT_POWER:
         case MOVE_ASTONISH:
