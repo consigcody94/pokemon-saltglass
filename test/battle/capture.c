@@ -306,3 +306,14 @@ WILD_BATTLE_TEST("Night Shift: a failed Sluice Ball leaves the wild encounter pl
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_POKEBALL), BALL_MASTER);
     }
 }
+
+TEST("Saltglass: reserved move slot preserves the shipped custom IDs")
+{
+    EXPECT_EQ(MOVE_GALENA_SHEAR, 849);
+    EXPECT_EQ(MOVE_SLAG_VENT, 850);
+    EXPECT_EQ(MOVE_TRUST_SURGE, 851);
+    EXPECT_EQ(gMovesInfo[MOVES_COUNT_GEN9].pp, 0);
+    EXPECT(gMovesInfo[MOVES_COUNT_GEN9].metronomeBanned);
+    EXPECT(gMovesInfo[MOVES_COUNT_GEN9].sketchBanned);
+    EXPECT(GetMoveName(MOVES_COUNT_GEN9) != NULL);
+}

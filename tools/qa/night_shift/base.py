@@ -1,7 +1,9 @@
 import sys,json,subprocess,pathlib,re,struct,os
 r=pathlib.Path(os.getenv('NIGHT_GAME',pathlib.Path(__file__).resolve().parents[3])).resolve();rom=r/'pokeemerald.gba'
 nm=os.getenv('ARM_NM','arm-none-eabi-nm')
-sy={n:int(a,16) for a,n in re.findall(r'^([\da-f]+) \w (\w+)$',subprocess.check_output([nm,'-n',r/'pokeemerald.elf'],text=True),re.M)}
+symbols=subprocess.check_output([nm,'-n',r/'pokeemerald.elf'],text=True)
+sy={n:int(a,16) for a,n in re.findall(r'^([\da-f]+) \w (\w+)$',symbols,re.M)}
+rom_image=rom.read_bytes()
 g=json.loads((r/'data/maps/map_groups.json').read_text());names=g['gMapGroup_Osterra'];gi=g['group_order'].index('gMapGroup_Osterra')
 base=sy['gQaWarp']-0x2000000;hdr=sy['gMapHeader']-0x2000000
 p=subprocess.Popen(['./core',str(rom),os.getenv('NIGHT_BATTERY','/dev/null')],text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE,env=os.environ.copy())
@@ -19,7 +21,7 @@ def warp(x,y,m='TalclockSpecial0'):
  for off,v in [(2,gi),(3,names.index(m)),(4,x),(6,y),(0,87),(1,81)]:send(f'wr {base+off:x} {v:x}')
  run(270)
  assert word(base,2)==0,(m,x,y,"warp not accepted")
- assert word(hdr,4)==int.from_bytes(rom.read_bytes()[sy[m]-0x8000000:sy[m]-0x8000000+4],'little'),m
+ assert word(hdr,4)==int.from_bytes(rom_image[sy[m]-0x8000000:sy[m]-0x8000000+4],'little'),m
 def approach(x,y,k=16,m='TalclockSpecial0'):
  warp(x,y,m);run(2,k);run(16);tap();run(60)
 def task(label):

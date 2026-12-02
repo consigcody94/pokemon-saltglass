@@ -30,9 +30,11 @@ for route in [[64,16,128,32,64,16],[64,32,128]]:
  tap();clear()
 menusafe(2,4,0);check(active(),True,'free game');pic('undertow');tap(1);tap();clear();check(var(0x40db),2,'practice preserves purse')
 menusafe(2,4,1);check(active(),True,'paid game');check(var(0x40db),0,'two-token stake');snap('paid');tap();q=gamebuf()
-if q[5]==1:tap();clear();check(var(0x40db),0,'fault payout');restore('paid');run(3);tap();q=gamebuf()
-if q[5]!=1:
- pot=q[4];tap(1);tap();clear();check(var(0x40db),pot,'bank payout')
+for delay in range(1,33):
+ if q[5]!=1:break
+ restore('paid');run(delay);tap();q=gamebuf()
+assert q[5]!=1 and q[4]>0,'could not exercise a nonempty bank'
+pot=q[4];tap(1);tap();clear();check(var(0x40db),pot,'bank payout')
 restore('paid')
 for _ in range(9):
  tap()

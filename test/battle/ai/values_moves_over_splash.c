@@ -612,6 +612,9 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        // The released Saltglass move table reserves this ID. It cannot be selected.
+        if (j == MOVES_COUNT_GEN9)
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)

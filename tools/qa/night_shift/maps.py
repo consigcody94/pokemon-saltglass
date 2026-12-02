@@ -1,6 +1,6 @@
 from base import *
 start()
-image=rom.read_bytes()
+image=rom_image
 for index,name in enumerate(names):
     m=json.loads((r/'data/maps'/name/'map.json').read_text())
     entry=next(iter(m['warp_events']),{'x':8,'y':8})

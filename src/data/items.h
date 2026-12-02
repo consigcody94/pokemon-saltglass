@@ -15121,7 +15121,7 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Saltglass Core"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Charged at a Center.\n"
+            "Charge at a Center.\n"
             "Crystallizes a\n"
             "Pokémon's type."),
         .importance = 1,

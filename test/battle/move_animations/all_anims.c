@@ -2968,6 +2968,8 @@ DOUBLE_BATTLE_TEST("Move Animations work Gen9")
     struct BattlePokemon *ignore1 = playerRight;
     struct BattlePokemon *ignore2 = opponentRight;
     for (; j < MOVES_COUNT; j++) {
+        if (j == MOVES_COUNT_GEN9) // Reserved ID, not a usable move.
+            continue;
         variationsNumber = GetVariationsNumber(j, TRUE);
         for (k = 0; k < variationsNumber; k++) {
             ParametrizeMovesAndSpecies(j, &tempMove, &tempSpecies, k);

@@ -7,7 +7,7 @@ Five paces west of the Talclock Mart is the old ferry exchange. Walk through the
 
 **Lockmaster.** Tilt the board with the D-pad. The tug slides until it hits a wall or reef. Stop on D to earn one token. B undoes a move. Start leaves. The two shift boards alternate after a delivery. Three tokens buy a Sluice Ball at the brass locker. Nothing in the story requires a wager.
 
-**The Blue Hour.** Talk to Miriam before ringing the rehearsal bell. Her blue skin is stage paint. Froslass has strong opinions about her cues. The sink, the locker and the dispatch ledger are all worth examining. The washcloth unlocks a blue release flash for Sluice Balls; it does not increase the catch bonus.
+**The Blue Hour.** Talk to Miriam before ringing the rehearsal bell. Her blue skin is stage paint. At the bell, press A when Froslass opens her fan. A closed fan means wait for the next pass. The sink, the locker and the dispatch ledger are all worth examining. The dispatch ledger also holds the diver’s directions. Recover his tide charm and the entry changes to a hand-drawn anchor. The washcloth unlocks a blue release flash for Sluice Balls; it does not increase the catch bonus.
 
 **Sluice Ball.** Take the free sample, then visit the sailor for spares. This brass-and-teal lock float has a 3× catch multiplier in fishing encounters, and the ordinary 1× multiplier otherwise. The engine's special Ultra Beast rule still applies. The free sample waits if the pocket is full.
 
@@ -19,7 +19,7 @@ Back up your battery save, keep its filename paired with the ROM, and choose Con
 
 ## Build and test
 
-This release extends the existing Saltglass field release. Do not apply its source overlay to a fresh upstream checkout. The maintained sources are the map generator in tools/saltglass_mapgen/night_shift.py, its night_shift.inc scene script, night_art.py for the exchange tiles, and src/night_shift.c for the three tables. The Sluice Ball appends item ID 874 and ball ID 28. Existing layout indices and item IDs are unchanged. Build using the toolchain in the project handoff. The two battle regressions run with make check TESTS="Night Shift".
+Build from the complete private source using the [repository instructions](../README.md). The scene script lives in `tools/saltglass_mapgen/night_shift.inc`, the exchange artwork in `night_art.py`, and the table controls in `src/night_shift.c`. The Sluice Ball uses item ID 874 and ball ID 28. Existing layout and item IDs are unchanged.
 
 Field testing used the actual GBA image in mGBA. The player walked through the town doorway and back. The tests played both Lockmaster boards, undo, token redemption, Undertow practice, stake deduction, banking and a fault. They collected the sample and washcloth, unlocked the blue seal, rang the cue on time, completed both power routes and inspected Tareq's branch-specific bag rewards. A full ball pocket left the sample available for a retry. The field-release battery save test retained a collected item while starting the new quest in its untouched state. A second cold boot retained the water route, blue seal and Tareq's acknowledgment.
 

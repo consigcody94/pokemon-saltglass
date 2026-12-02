@@ -2,11 +2,12 @@
 #include "pokemon_storage_system.h"
 #include "test/test.h"
 
-// If you would like to ensure save compatibility, update the values below with those for your hack. You can find these through the debug menu.
+// Saltglass battery format. Measured from the shipped Night Shift ELF before this update.
+// gSaveblock1/2 and gPokemonStorage include 128 bytes of ASLR padding; gSaveblock3 does not.
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
-#define T_SAVEBLOCK1_SIZE 15568
+#define T_SAVEBLOCK1_SIZE 15636
 #define T_SAVEBLOCK2_SIZE 3884
-#define T_SAVEBLOCK3_SIZE 4
+#define T_SAVEBLOCK3_SIZE 28
 #define T_POKEMONSTORAGE_SIZE 34144
 
 TEST("SaveBlock1 is backwards compatible")

@@ -77,7 +77,7 @@ Night_Backstage:
 	goto_if_eq VAR_RESULT, FALSE, Night_Bye
 	setflag FLAG_NIGHT_SEAL
 Night_Cue:
-? Ring the rehearsal bell? Wait for Froslass's fan to reach green.
+? Ring the rehearsal bell? Wait for Froslass to open her fan.
 	goto_if_eq VAR_RESULT, NO, Night_Bye
 	closemessage
 	setvar VAR_0x8004, 2

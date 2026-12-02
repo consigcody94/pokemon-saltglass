@@ -15,11 +15,11 @@ def menu(d=0):
  tap()
 def check(v,expected,label):
  print(label,v,flush=True);assert v==expected,(label,v,expected)
-def gamebuf():
- region=re.search(r'\.sbss\s+0x(\w+)\s+0x(\w+) src/night_shift.o', (r/'pokeemerald.map').read_text())
- a,n=(int(v,16) for v in region.groups())
- entry=[x for x in re.findall(r'^([0-9a-f]+) b sGame$',subprocess.check_output([nm,'-n',r/'pokeemerald.elf'],text=True),re.M) if a<=int(x,16)<a+n][0]
- return bytes.fromhex(read(f'rd {int(entry,16)-0x2000000:x} 10'))
+# Local ELF symbols can share a spelling. Only use the one in the table object's linked region.
+region=re.search(r'\.sbss\s+0x(\w+)\s+0x(\w+) src/night_shift.o',(r/'pokeemerald.map').read_text())
+region_start,region_size=(int(v,16) for v in region.groups())
+game_addr=next(a for a in (int(x,16) for x in re.findall(r'^([0-9a-f]+) b sGame$',symbols,re.M)) if region_start<=a<region_start+region_size)
+def gamebuf():return bytes.fromhex(read(f'rd {game_addr-0x2000000:x} 10'))
 def pouch(i=0):
  a=mem('gBagPockets',4) if not i else word(sy['gBagPockets']-0x2000000+i*8,4)
  raw=bytes.fromhex(read(f'rd {a-0x2000000:x} {120 if i==0 else 64}'))

@@ -55,7 +55,6 @@ static const struct MassOutbreak sPokeOutbreakSpeciesList[OUTBREAK_COUNT] = {
 void ZeroMassOutbreak(void)
 {
     gSaveBlock1Ptr->outbreakPokemonSpecies = 0;
-    gSaveBlock1Ptr->outbreakPokemonSpecies = 0;
     gSaveBlock1Ptr->outbreakLocationMapNum = 0;
     gSaveBlock1Ptr->outbreakLocationMapGroup = 0;
     gSaveBlock1Ptr->outbreakPokemonLevel = 0;
@@ -84,7 +83,7 @@ u8 *GetStaticOutbreakMapName(u8 *dest, enum MassOutbreakIndex outbreakIdx)
 
 void PrepareTvShowForRandomOutbreak(TVShow *show)
 {
-    u32 outbreakIdx = RandomUniform(RNG_NONE, 0, ARRAY_COUNT(sPokeOutbreakSpeciesList));
+    u32 outbreakIdx = RandomUniform(RNG_NONE, 0, ARRAY_COUNT(sPokeOutbreakSpeciesList) - 1);
     show->massOutbreak.outbreakIndex = outbreakIdx + 1;
     show->massOutbreak.species = sPokeOutbreakSpeciesList[outbreakIdx].species;
     show->massOutbreak.locationMapNum = MAP_NUM(sPokeOutbreakSpeciesList[outbreakIdx].location);
@@ -169,9 +168,15 @@ void ScrCmd_setstaticoutbreak(struct ScriptContext *ctx)
 static u32 ReadMapFromContext(struct ScriptContext *ctx)
 {
     u32 map = ScriptReadHalfword(ctx);
-    if (map == MAP_UNDEFINED)
-        return MAP_UNDEFINED;
-    return VarGet(map);
+    // Packed map IDs can be above VARS_START without being script variables.
+    if ((map >= VARS_START && map <= VARS_END)
+     || (map >= SPECIAL_VARS_START && map <= SPECIAL_VARS_END))
+        return VarGet(map);
+#if TESTING
+    if (map >= TESTING_VARS_START && map <= TESTING_VAR_UNUSED_7)
+        return VarGet(map);
+#endif
+    return map;
 }
 
 void ScrCmd_setdynamicoutbreak(struct ScriptContext *ctx)

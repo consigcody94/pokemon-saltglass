@@ -316,7 +316,7 @@ Night_Text10:
 Night_Text11:
 	.string "MIRIAM: My washcloth! Look, a\nperfect blue handprint. Stamp it\pon the Sluice mold. From now on\nyour Sluice Balls open in stage\pblue.$"
 Night_Text12:
-	.string "Ring the rehearsal bell? Wait\nfor Froslass's fan to reach\pgreen.$"
+	.string "Ring the rehearsal bell? Wait\nfor Froslass to open her fan.$"
 Night_Text13:
 	.string "MIRIAM: Froslass gets flowers. I\nget to return a rental glacier.$"
 Night_Text14:

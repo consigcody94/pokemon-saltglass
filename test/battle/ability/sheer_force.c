@@ -1348,6 +1348,8 @@ DOUBLE_BATTLE_TEST("Sheer Force only boosts the damage of moves it's supposed to
     enum Move move = MOVE_NONE;
     for (enum Move j = MOVE_TERA_BLAST; j < MOVES_COUNT; j++)
     {
+        if (j == MOVES_COUNT_GEN9) // Reserved ID, not a usable move.
+            continue;
         if (GetMoveCategory(j) != DAMAGE_CATEGORY_STATUS && !IgnoreMoveForSheerForceBoost(j))
             PARAMETRIZE { move = j; }
     }

@@ -26,24 +26,28 @@ const u8 gNotDoneYetDescription[] = _(
 
 const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
 {
-    [MOVE_NONE] =
-    {
-        .name = COMPOUND_STRING("-"),
-        .description = COMPOUND_STRING(""),
-        .effect = EFFECT_HIT,
-        .power = 0,
-        .type = TYPE_NORMAL,
-        .accuracy = 0,
-        .pp = 0,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
-        .metronomeBanned = TRUE,
-        .mirrorMoveBanned = TRUE,
-        .sketchBanned = TRUE,
-        .assistBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_None,
-    },
+// Slot 848 was reserved before Saltglass shipped its first custom move.
+// Give it the disabled entry, including move-copy bans, without shifting saves.
+#define DISABLED_MOVE_ENTRY { \
+.name = COMPOUND_STRING("-"), \
+.description = COMPOUND_STRING(""), \
+.effect = EFFECT_HIT, \
+.power = 0, \
+.type = TYPE_NORMAL, \
+.accuracy = 0, \
+.pp = 0, \
+.target = TARGET_SELECTED, \
+.priority = 0, \
+.category = DAMAGE_CATEGORY_PHYSICAL, \
+.metronomeBanned = TRUE, \
+.mirrorMoveBanned = TRUE, \
+.sketchBanned = TRUE, \
+.assistBanned = TRUE, \
+.battleAnimScript = gBattleAnimMove_None, \
+}
+    [MOVE_NONE] = DISABLED_MOVE_ENTRY,
+    [MOVES_COUNT_GEN9] = DISABLED_MOVE_ENTRY,
+#undef DISABLED_MOVE_ENTRY
 
     [MOVE_POUND] =
     {
