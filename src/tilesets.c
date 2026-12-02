@@ -1,0 +1,10 @@
+#include "global.h"
+#include "tilesets.h"
+#include "tileset_anims.h"
+
+#include "data/tilesets/graphics.h"
+#include "data/tilesets/metatiles.h"
+#include "data/tilesets/headers.h"
+#include "data/tilesets/osterra_tilesets.h"
+#include "data/tilesets/osterra_interior.h"
+#include "data/tilesets/night_shift.h"

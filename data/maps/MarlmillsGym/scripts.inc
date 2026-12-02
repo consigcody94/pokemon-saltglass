@@ -1,0 +1,535 @@
+MarlmillsGym_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, MarlmillsGym_OnLoad
+	.byte 0
+
+MarlmillsGym_OnLoad:
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MarlmillsGym_EventScript_DeactivatePuzzle
+	switch VAR_MAUVILLE_GYM_STATE
+	case 0, MarlmillsGym_EventScript_UpdateBarriers
+	case 1, MarlmillsGym_EventScript_Switch1Pressed
+	case 2, MarlmillsGym_EventScript_Switch2Pressed
+	case 3, MarlmillsGym_EventScript_Switch3Pressed
+	case 4, MarlmillsGym_EventScript_Switch4Pressed
+	end
+
+MarlmillsGym_EventScript_UpdateBarriers::
+	goto_if_set FLAG_MAUVILLE_GYM_BARRIERS_STATE, MarlmillsGym_EventScript_SetAltBarriers
+	end
+
+MarlmillsGym_EventScript_SetAltBarriers::
+	setmetatile 3, 11, METATILE_MauvilleGym_RedBeamV1_On, TRUE
+	setmetatile 3, 12, METATILE_MauvilleGym_RedBeamV2_On, TRUE
+	setmetatile 3, 13, METATILE_MauvilleGym_PoleTop_On, TRUE
+	setmetatile 4, 10, METATILE_MauvilleGym_RedBeamH1_On, FALSE
+	setmetatile 5, 10, METATILE_MauvilleGym_RedBeamH2_On, FALSE
+	setmetatile 4, 11, METATILE_MauvilleGym_RedBeamH3_On, TRUE
+	setmetatile 5, 11, METATILE_MauvilleGym_RedBeamH4_On, TRUE
+	setmetatile 7, 10, METATILE_MauvilleGym_RedBeamH1_On, FALSE
+	setmetatile 8, 10, METATILE_MauvilleGym_RedBeamH2_On, FALSE
+	setmetatile 7, 11, METATILE_MauvilleGym_RedBeamH3_On, TRUE
+	setmetatile 8, 11, METATILE_MauvilleGym_RedBeamH4_On, TRUE
+	setmetatile 4, 13, METATILE_MauvilleGym_GreenBeamH1_Off, FALSE
+	setmetatile 5, 13, METATILE_MauvilleGym_GreenBeamH2_Off, FALSE
+	setmetatile 4, 14, METATILE_MauvilleGym_GreenBeamH3_Off, FALSE
+	setmetatile 5, 14, METATILE_MauvilleGym_GreenBeamH4_Off, FALSE
+	setmetatile 1, 10, METATILE_MauvilleGym_GreenBeamH1_Off, FALSE
+	setmetatile 2, 10, METATILE_MauvilleGym_GreenBeamH2_Off, FALSE
+	setmetatile 1, 11, METATILE_MauvilleGym_GreenBeamH3_Off, FALSE
+	setmetatile 2, 11, METATILE_MauvilleGym_GreenBeamH4_Off, FALSE
+	setmetatile 6, 8, METATILE_MauvilleGym_PoleBottom_On, TRUE
+	setmetatile 6, 9, METATILE_MauvilleGym_FloorTile, FALSE
+	setmetatile 6, 10, METATILE_MauvilleGym_PoleTop_Off, FALSE
+	setmetatile 4, 6, METATILE_MauvilleGym_GreenBeamH1_Off, FALSE
+	setmetatile 5, 6, METATILE_MauvilleGym_GreenBeamH2_Off, FALSE
+	setmetatile 4, 7, METATILE_MauvilleGym_GreenBeamH3_Off, FALSE
+	setmetatile 5, 7, METATILE_MauvilleGym_GreenBeamH4_Off, FALSE
+	end
+
+MarlmillsGym_EventScript_Switch1Pressed::
+	setvar VAR_0x8004, 0
+	special MauvilleGymPressSwitch
+	goto MarlmillsGym_EventScript_UpdateBarriers
+	end
+
+MarlmillsGym_EventScript_Switch2Pressed::
+	setvar VAR_0x8004, 1
+	special MauvilleGymPressSwitch
+	goto MarlmillsGym_EventScript_UpdateBarriers
+	end
+
+MarlmillsGym_EventScript_Switch3Pressed::
+	setvar VAR_0x8004, 2
+	special MauvilleGymPressSwitch
+	goto MarlmillsGym_EventScript_UpdateBarriers
+	end
+
+MarlmillsGym_EventScript_Switch4Pressed::
+	setvar VAR_0x8004, 3
+	special MauvilleGymPressSwitch
+	goto MarlmillsGym_EventScript_UpdateBarriers
+	end
+
+MarlmillsGym_EventScript_DeactivatePuzzle::
+	special MauvilleGymDeactivatePuzzle
+	end
+
+MarlmillsGym_EventScript_Wattson::
+	trainerbattle_single TRAINER_LEADER_PAUL, MarlmillsGym_Text_WattsonIntro, MarlmillsGym_Text_WattsonDefeat, MarlmillsGym_EventScript_WattsonDefeated, NO_MUSIC
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, MarlmillsGym_EventScript_WattsonRematch
+	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MarlmillsGym_EventScript_GiveShockWave2
+	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MarlmillsGym_EventScript_CompletedNewMauville
+	msgbox MarlmillsGym_Text_WattsonPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+MarlmillsGym_EventScript_WattsonDefeated::
+	message MarlmillsGym_Text_ReceivedDynamoBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox MarlmillsGym_Text_ExplainDynamoBadgeTakeThis, MSGBOX_DEFAULT
+	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 3
+	clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
+	setflag FLAG_DEFEATED_MAUVILLE_GYM
+	setflag FLAG_BADGE03_GET
+	addvar VAR_PETALBURG_GYM_STATE, 1
+	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+	setvar VAR_0x8008, 3
+	call Common_EventScript_SetGymTrainers
+	special MauvilleGymDeactivatePuzzle
+	special DrawWholeMapView
+	playse SE_UNLOCK
+	call MarlmillsGym_EventScript_GiveShockWave
+	closemessage
+	delay 30
+	playfanfare MUS_REGISTER_MATCH_CALL
+	msgbox MarlmillsGym_Text_RegisteredWattson, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+	delay 30
+	setflag FLAG_ENABLE_WATTSON_MATCH_CALL
+	release
+	end
+
+MarlmillsGym_EventScript_GiveShockWave2::
+	giveitem ITEM_TM_SHOCK_WAVE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	msgbox MarlmillsGym_Text_ExplainShockWave, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
+	release
+	end
+
+MarlmillsGym_EventScript_GiveShockWave::
+	giveitem ITEM_TM_SHOCK_WAVE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	msgbox MarlmillsGym_Text_ExplainShockWave, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
+	return
+
+MarlmillsGym_EventScript_CompletedNewMauville::
+	msgbox MarlmillsGym_Text_WattsonGoForthAndEndeavor, MSGBOX_DEFAULT
+	release
+	end
+
+MarlmillsGym_EventScript_WattsonRematch::
+	trainerbattle_rematch_double TRAINER_LEADER_PAUL, MarlmillsGym_Text_WattsonPreRematch, MarlmillsGym_Text_WattsonRematchDefeat, MarlmillsGym_Text_WattsonRematchNeedTwoMons
+	msgbox MarlmillsGym_Text_WattsonPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_EventScript_Switch1::
+	lockall
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MarlmillsGym_EventScript_SwitchDoNothing
+	goto_if_eq VAR_MAUVILLE_GYM_STATE, 1, MarlmillsGym_EventScript_SwitchDoNothing
+	setvar VAR_MAUVILLE_GYM_STATE, 1
+	setvar VAR_0x8004, 0
+	goto MarlmillsGym_EventScript_PressFloorSwitch
+	end
+
+MarlmillsGym_EventScript_Switch2::
+	lockall
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MarlmillsGym_EventScript_SwitchDoNothing
+	goto_if_eq VAR_MAUVILLE_GYM_STATE, 2, MarlmillsGym_EventScript_SwitchDoNothing
+	setvar VAR_MAUVILLE_GYM_STATE, 2
+	setvar VAR_0x8004, 1
+	goto MarlmillsGym_EventScript_PressFloorSwitch
+	end
+
+MarlmillsGym_EventScript_Switch3::
+	lockall
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MarlmillsGym_EventScript_SwitchDoNothing
+	goto_if_eq VAR_MAUVILLE_GYM_STATE, 3, MarlmillsGym_EventScript_SwitchDoNothing
+	setvar VAR_MAUVILLE_GYM_STATE, 3
+	setvar VAR_0x8004, 2
+	goto MarlmillsGym_EventScript_PressFloorSwitch
+	end
+
+MarlmillsGym_EventScript_Switch4::
+	lockall
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MarlmillsGym_EventScript_SwitchDoNothing
+	goto_if_eq VAR_MAUVILLE_GYM_STATE, 4, MarlmillsGym_EventScript_SwitchDoNothing
+	setvar VAR_MAUVILLE_GYM_STATE, 4
+	setvar VAR_0x8004, 3
+	goto MarlmillsGym_EventScript_PressFloorSwitch
+	end
+
+MarlmillsGym_EventScript_PressFloorSwitch::
+	special MauvilleGymSetDefaultBarriers
+	special MauvilleGymPressSwitch
+	special DrawWholeMapView
+	playse SE_UNLOCK
+	goto_if_set FLAG_MAUVILLE_GYM_BARRIERS_STATE, MarlmillsGym_EventScript_ClearBarriersAltState
+	goto_if_unset FLAG_MAUVILLE_GYM_BARRIERS_STATE, MarlmillsGym_EventScript_SetBarriersAltState
+	releaseall
+	end
+
+MarlmillsGym_EventScript_SwitchDoNothing::
+	releaseall
+	end
+
+MarlmillsGym_EventScript_SetBarriersAltState::
+	setflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
+	releaseall
+	end
+
+MarlmillsGym_EventScript_ClearBarriersAltState::
+	clearflag FLAG_MAUVILLE_GYM_BARRIERS_STATE
+	releaseall
+	end
+
+MarlmillsGym_EventScript_Kirk::
+	trainerbattle_single TRAINER_OST_MONTY, MarlmillsGym_Text_KirkIntro, MarlmillsGym_Text_KirkDefeat
+	msgbox MarlmillsGym_Text_KirkPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_EventScript_Shawn::
+	trainerbattle_single TRAINER_OST_LEORA, MarlmillsGym_Text_ShawnIntro, MarlmillsGym_Text_ShawnDefeat
+	msgbox MarlmillsGym_Text_ShawnPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_EventScript_Ben::
+	trainerbattle_single TRAINER_OST_MAGNUS, MarlmillsGym_Text_BenIntro, MarlmillsGym_Text_BenDefeat
+	msgbox MarlmillsGym_Text_BenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_EventScript_Vivian::
+	trainerbattle_single TRAINER_OST_CHARLEEN, MarlmillsGym_Text_VivianIntro, MarlmillsGym_Text_VivianDefeat
+	msgbox MarlmillsGym_Text_VivianPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_EventScript_Angelo::
+	trainerbattle_single TRAINER_OST_CAROLE, MarlmillsGym_Text_AngeloIntro, MarlmillsGym_Text_AngeloDefeat
+	msgbox MarlmillsGym_Text_AngeloPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_EventScript_GymGuide::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MarlmillsGym_EventScript_GymGuidePostVictory
+	msgbox MarlmillsGym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	release
+	end
+
+MarlmillsGym_EventScript_GymGuidePostVictory::
+	msgbox MarlmillsGym_Text_GymGuidePostVictory, MSGBOX_DEFAULT
+	release
+	end
+
+MarlmillsGym_EventScript_LeftGymStatue::
+	lockall
+	goto_if_set FLAG_BADGE03_GET, MarlmillsGym_EventScript_GymStatueCertified
+	goto MarlmillsGym_EventScript_GymStatue
+	end
+
+MarlmillsGym_EventScript_RightGymStatue::
+	lockall
+	goto_if_set FLAG_BADGE03_GET, MarlmillsGym_EventScript_GymStatueCertified
+	goto MarlmillsGym_EventScript_GymStatue
+	end
+
+MarlmillsGym_EventScript_GymStatueCertified::
+	msgbox MarlmillsGym_Text_GymStatueCertified, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MarlmillsGym_EventScript_GymStatue::
+	msgbox MarlmillsGym_Text_GymStatue, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MarlmillsGym_Text_GymGuideAdvice:
+	.string "Hey, how's it going, CHAMPION-\n"
+	.string "bound {PLAYER}?\p"
+	.string "WATTSON, the LEADER of MAUVILLE\n"
+	.string "GYM, uses ELECTRIC-type POKéMON.\p"
+	.string "If you challenge him with WATER-type\n"
+	.string "POKéMON, he'll zap them! Bzzt!\p"
+	.string "And, he's put in switch-controlled\n"
+	.string "doors all over his GYM! Eccentric!\p"
+	.string "Hey, go for it!$"
+
+MarlmillsGym_Text_GymGuidePostVictory:
+	.string "Whoa, you're electrifying!\n"
+	.string "You've powered the door open!$"
+
+MarlmillsGym_Text_KirkIntro:
+	.string "My electric soul, it'll shatter your\n"
+	.string "dreams whole, whoa-yeahah!$"
+
+MarlmillsGym_Text_KirkDefeat:
+	.string "That was plugged in, amped up,\n"
+	.string "over-driven electric, man!$"
+
+MarlmillsGym_Text_KirkPostBattle:
+	.string "POKéMON and rock, it's all about heart,\n"
+	.string "whoa-yeah!$"
+
+MarlmillsGym_Text_ShawnIntro:
+	.string "I trained under WATTSON!\n"
+	.string "There ain't no way I'll lose easily!$"
+
+MarlmillsGym_Text_ShawnDefeat:
+	.string "Unplugged and turned off…$"
+
+MarlmillsGym_Text_ShawnPostBattle:
+	.string "WATTSON, our GYM LEADER, has been\n"
+	.string "around for a long, long time.\p"
+	.string "He was battling even before your\n"
+	.string "daddy was born, that tough coot.$"
+
+MarlmillsGym_Text_BenIntro:
+	.string "This GYM's got puzzles!\n"
+	.string "Isn't it fun?$"
+
+MarlmillsGym_Text_BenDefeat:
+	.string "It's no fun to lose…$"
+
+MarlmillsGym_Text_BenPostBattle:
+	.string "WATTSON says he likes setting up\n"
+	.string "little traps with switches.$"
+
+MarlmillsGym_Text_VivianIntro:
+	.string "With my charm and my POKéMON's moves,\n"
+	.string "you'll be shocked!$"
+
+MarlmillsGym_Text_VivianDefeat:
+	.string "I'm shocked by your power!$"
+
+MarlmillsGym_Text_VivianPostBattle:
+	.string "I've heard that MAUVILLE was founded\n"
+	.string "by WATTSON.\p"
+	.string "He was a TRAINER long before we\n"
+	.string "became TRAINERS.\l"
+	.string "He must know all sorts of things!$"
+
+MarlmillsGym_Text_AngeloIntro:
+	.string "I love shiny things!$"
+
+MarlmillsGym_Text_AngeloDefeat:
+	.string "Oh…\n"
+	.string "My eyes are frazzled…$"
+
+MarlmillsGym_Text_AngeloPostBattle:
+	.string "MAUVILLE GYM's WATTSON has a shiny\n"
+	.string "forehead. It makes me happy!$"
+
+MarlmillsGym_Text_WattsonIntro:
+	.string "I've given up on my plans to convert\n"
+	.string "the city, I have.\p"
+	.string "And so, I put my time into making\n"
+	.string "door traps in my GYM.\p"
+	.string "Oh? Now, what are you doing here?\p"
+	.string "What's that? You say you've gotten\n"
+	.string "past all my rigged doors?\p"
+	.string "Wahahahah!\n"
+	.string "Now, that is amusing!\p"
+	.string "Then, I, WATTSON, the LEADER of\n"
+	.string "MAUVILLE GYM, shall electrify you!$"
+
+MarlmillsGym_Text_WattsonDefeat:
+	.string "Wahahahah!\n"
+	.string "Fine, I lost!\p"
+	.string "You ended up giving me a thrill!\n"
+	.string "Take this BADGE!$"
+
+MarlmillsGym_Text_ReceivedDynamoBadge:
+	.string "{PLAYER} received the DYNAMO BADGE\n"
+	.string "from WATTSON.$"
+
+MarlmillsGym_Text_ExplainDynamoBadgeTakeThis:
+	.string "With the DYNAMO BADGE, POKéMON can\n"
+	.string "use ROCK SMASH out of battle.\p"
+	.string "And, it will make your POKéMON a little\n"
+	.string "bit faster, too.\p"
+	.string "Hmm…\n"
+	.string "You should take this, too!$"
+
+MarlmillsGym_Text_ExplainShockWave:
+	.string "That TM34 there contains SHOCK WAVE.\p"
+	.string "It's a trustworthy move that never\n"
+	.string "misses! You can count on it!\p"
+	.string "… … … … … …$"
+
+MarlmillsGym_Text_RegisteredWattson:
+	.string "Registered GYM LEADER WATTSON\n"
+	.string "in the POKéNAV.$"
+
+MarlmillsGym_Text_WattsonPostBattle:
+	.string "I swell with optimism, seeing a promising\n"
+	.string "young TRAINER like you!$"
+
+MarlmillsGym_Text_WattsonGoForthAndEndeavor:
+	.string "Wahahahah!\n"
+	.string "Go forth and endeavor, youngster!$"
+
+MarlmillsGym_Text_GymStatue:
+	.string "MAUVILLE CITY POKéMON GYM$"
+
+MarlmillsGym_Text_GymStatueCertified:
+	.string "MAUVILLE CITY POKéMON GYM\p"
+	.string "WATTSON'S CERTIFIED TRAINERS:\n"
+	.string "{PLAYER}$"
+
+MarlmillsGym_Text_WattsonPreRematch:
+	.string "WATTSON: Ah-ha! Here at last!\n"
+	.string "I know what you want.\l"
+	.string "You want to battle my POKéMON!\p"
+	.string "Wahahahaha!\p"
+	.string "I'll make sparks fly from you!\n"
+	.string "Don't say I didn't warn you!$"
+
+MarlmillsGym_Text_WattsonRematchDefeat:
+	.string "Oof…\n"
+	.string "Our batteries ran dry…$"
+
+MarlmillsGym_Text_WattsonPostRematch:
+	.string "WATTSON: We'll have to recharge our\n"
+	.string "batteries again.\p"
+	.string "When we're fully charged up, we'll\n"
+	.string "gladly accept your challenge.\p"
+	.string "So, come back again sometime,\n"
+	.string "won't you?$"
+
+MarlmillsGym_Text_WattsonRematchNeedTwoMons:
+	.string "WATTSON: Ah-ha! Here at last!\n"
+	.string "I know what you want.\l"
+	.string "You want to battle my POKéMON!\p"
+	.string "Wahahahaha!\p"
+	.string "Oops! Wait!\n"
+	.string "You've only one POKéMON with you!\p"
+	.string "Come see me with two or more\n"
+	.string "POKéMON, all right?$"
+
+
+MarlmillsGym_EventScript_OstLeader::
+	trainerbattle_single TRAINER_LEADER_PAUL, MarlmillsGym_Text_OstIntro, MarlmillsGym_Text_OstDefeat, MarlmillsGym_EventScript_OstDefeated, NO_MUSIC
+	msgbox MarlmillsGym_Text_OstPost, MSGBOX_DEFAULT
+	release
+	end
+
+MarlmillsGym_EventScript_OstDefeated::
+	message MarlmillsGym_Text_OstBadge
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_DEFEATED_MAUVILLE_GYM
+	giveitem ITEM_TM_SHOCK_WAVE
+	msgbox MarlmillsGym_Text_OstPost, MSGBOX_DEFAULT
+	release
+	end
+
+MarlmillsGym_EventScript_OstGuide::
+	msgbox MarlmillsGym_Text_OstGuide, MSGBOX_NPC
+	end
+
+MarlmillsGym_EventScript_OstStatue::
+	msgbox MarlmillsGym_Text_OstStatue, MSGBOX_SIGN
+	end
+
+MarlmillsGym_Text_OstIntro:
+	.string "I am PAUL. I route the power for half of Osterra.\pLet's see what your circuit carries.$"
+
+MarlmillsGym_Text_OstDefeat:
+	.string "You kept the lights on.$"
+
+MarlmillsGym_Text_OstBadge:
+	.string "{PLAYER} received badge number 5\nfrom PAUL!$"
+
+MarlmillsGym_Text_OstPost:
+	.string "Put that TM to work out there.$"
+
+MarlmillsGym_Text_OstGuide:
+	.string "A switch opens one circuit and\ncloses another. Watch both rails.$"
+
+MarlmillsGym_Text_OstStatue:
+	.string "MARLMILLS POKeMON GYM\nLEADER: PAUL$"
+
+MarlmillsGym_EventScript_LEORA::
+	trainerbattle_single TRAINER_OST_LEORA, MarlmillsGym_Text_LEORAIntro, MarlmillsGym_Text_LEORADefeat
+	msgbox MarlmillsGym_Text_LEORAPost, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_Text_LEORAIntro:
+	.string "PAUL's floor is half the fight.\nI'm the other half.$"
+
+MarlmillsGym_Text_LEORADefeat:
+	.string "Fair enough.$"
+
+MarlmillsGym_Text_LEORAPost:
+	.string "Electric and Psychic. Plan for both.$"
+
+MarlmillsGym_EventScript_CHARLEEN::
+	trainerbattle_single TRAINER_OST_CHARLEEN, MarlmillsGym_Text_CHARLEENIntro, MarlmillsGym_Text_CHARLEENDefeat
+	msgbox MarlmillsGym_Text_CHARLEENPost, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_Text_CHARLEENIntro:
+	.string "PAUL's floor is half the fight.\nI'm the other half.$"
+
+MarlmillsGym_Text_CHARLEENDefeat:
+	.string "Fair enough.$"
+
+MarlmillsGym_Text_CHARLEENPost:
+	.string "Electric and Psychic. Plan for both.$"
+
+MarlmillsGym_EventScript_MAGNUS::
+	trainerbattle_single TRAINER_OST_MAGNUS, MarlmillsGym_Text_MAGNUSIntro, MarlmillsGym_Text_MAGNUSDefeat
+	msgbox MarlmillsGym_Text_MAGNUSPost, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_Text_MAGNUSIntro:
+	.string "PAUL's floor is half the fight.\nI'm the other half.$"
+
+MarlmillsGym_Text_MAGNUSDefeat:
+	.string "Fair enough.$"
+
+MarlmillsGym_Text_MAGNUSPost:
+	.string "Electric and Psychic. Plan for both.$"
+
+MarlmillsGym_EventScript_MONTY::
+	trainerbattle_single TRAINER_OST_MONTY, MarlmillsGym_Text_MONTYIntro, MarlmillsGym_Text_MONTYDefeat
+	msgbox MarlmillsGym_Text_MONTYPost, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_Text_MONTYIntro:
+	.string "PAUL's floor is half the fight.\nI'm the other half.$"
+
+MarlmillsGym_Text_MONTYDefeat:
+	.string "Fair enough.$"
+
+MarlmillsGym_Text_MONTYPost:
+	.string "Electric and Psychic. Plan for both.$"
+
+MarlmillsGym_EventScript_CAROLE::
+	trainerbattle_single TRAINER_OST_CAROLE, MarlmillsGym_Text_CAROLEIntro, MarlmillsGym_Text_CAROLEDefeat
+	msgbox MarlmillsGym_Text_CAROLEPost, MSGBOX_AUTOCLOSE
+	end
+
+MarlmillsGym_Text_CAROLEIntro:
+	.string "PAUL's floor is half the fight.\nI'm the other half.$"
+
+MarlmillsGym_Text_CAROLEDefeat:
+	.string "Fair enough.$"
+
+MarlmillsGym_Text_CAROLEPost:
+	.string "Electric and Psychic. Plan for both.$"
+

@@ -1,0 +1,12 @@
+from field import *
+run(1);print(p.stdout.readline().strip(),flush=True)
+restore('resolved')
+warp(7,5)
+tap(8);run(90)
+a=list(bytes.fromhex(read(f'rd {sy["sCurrentStartMenuActions"]-0x2000000:x} {mem("sNumStartMenuActions",1)}')))
+for i in range(a.index(5)):tap(32)
+tap()
+for _ in range(30):tap();run(38)
+send('battery battery.sav');read(f'rd {base:x} 1')
+print('saved sector bytes',len(set(pathlib.Path('battery.sav').read_bytes())))
+done()
