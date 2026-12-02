@@ -50,9 +50,15 @@ for action in (0,1):
  if action:
   approach(1,8);clear();check(var(0x40dc),2,'water delivery')
  warp(7,4);pic('water' if action else 'pump')
- setflag_qa(0x28) # Test the existing post-battle callback without starting a second storyline.
+ check(flag(0x28),0,'Tareq battle still available before gift')
  approach(19,15,16,'Marlmills');pic('tareqwater' if action else 'tareqpump');clear();check(flag(0x4dd),1,'Tareq accepts branch')
  check((35 if action else 29) in pouch(),True,'branch-specific bag gift')
+ check(flag(0x28),0,'gift leaves the separate battle unplayed')
  snap('resolved')
+ # A second deliberate conversation still reaches the original rival encounter.
+ approach(19,15,16,'Marlmills')
+ raw=bytes.fromhex(read(f'rd {sy["gStringVar4"]-0x2000000:x} 240'))
+ assert bytes(0xbb+ord(c)-65 for c in 'TANAKA') in raw,'missing Tareq rival introduction'
+ restore('resolved')
 print('Night Shift field playthrough complete',flush=True)
 done()

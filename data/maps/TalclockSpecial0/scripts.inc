@@ -272,9 +272,9 @@ Night_TareqPump:
 	msgbox Night_Text34, MSGBOX_DEFAULT
 	giveitem ITEM_SUPER_POTION
 Night_TareqGift:
-	goto_if_eq VAR_RESULT, FALSE, Night_Return
+	goto_if_eq VAR_RESULT, FALSE, Night_Bye
 	setflag FLAG_NIGHT_TAREQ
-	return
+	goto Night_Bye
 Night_Gym::
 	goto_if_unset FLAG_NIGHT_PAINT, Night_Return
 	goto_if_set FLAG_NIGHT_GYM, Night_Return

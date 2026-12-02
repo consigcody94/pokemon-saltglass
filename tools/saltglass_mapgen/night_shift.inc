@@ -240,9 +240,9 @@ Night_TareqPump:
 ! TAREQ: Justin slept through the switch. First night I didn't have to count the seconds between clicks.|I kept this in case the ward lost power. You take it.
 	giveitem ITEM_SUPER_POTION
 Night_TareqGift:
-	goto_if_eq VAR_RESULT, FALSE, Night_Return
+	goto_if_eq VAR_RESULT, FALSE, Night_Bye
 	setflag FLAG_NIGHT_TAREQ
-	return
+	goto Night_Bye
 Night_Gym::
 	goto_if_unset FLAG_NIGHT_PAINT, Night_Return
 	goto_if_set FLAG_NIGHT_GYM, Night_Return

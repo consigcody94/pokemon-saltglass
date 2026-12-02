@@ -11,7 +11,7 @@ Five paces west of the Talclock Mart is the old ferry exchange. Walk through the
 
 **Sluice Ball.** Take the free sample, then visit the sailor for spares. This brass-and-teal lock float has a 3× catch multiplier in fishing encounters, and the ordinary 1× multiplier otherwise. The engine's special Ultra Beast rule still applies. The free sample waits if the pocket is full.
 
-**The power switch.** Read the ledger and both round gauges, then examine the lever between them. If you pledge to carry water, return to dispatch to deliver it. Both choices leave a different shift report. Look for Tareq in Marlmills afterward.
+**The power switch.** Read the ledger and both round gauges, then examine the lever between them. If you pledge to carry water, return to dispatch to deliver it. Both choices leave a different shift report. Look for Tareq in Marlmills afterward. His gift is a conversation of its own. If you have not battled him yet, speak to him again when you are ready.
 
 ## Saves
 

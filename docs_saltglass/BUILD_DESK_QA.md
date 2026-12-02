@@ -2,7 +2,7 @@
 
 The published-source ROM completed the Night Shift field suite in mGBA. It traversed the Talclock doorway in both directions, played both Lockmaster boards, redeemed the tokens and tested a practice round, a paid Undertow win and a fault. It collected Miriam’s cloth, unlocked the blue seal, hit the rehearsal cue and followed the diver’s directions to a single Mystic Water pickup. Dispatch crossed the item off afterward.
 
-The unread gauges blocked the power lever. Both resolved routes produced their own Tareq reward. This test sets the prerequisite battle-complete flag before visiting him; it does not replay his earlier battle. The Sluice Ball sample survived a full pocket and could be claimed after making space. A save and cold boot retained the water route, and a disposable prior-build battery save entered the exchange with its existing field pickup and the quest unstarted. The player's battery file was not used.
+The unread gauges blocked the power lever. Both resolved routes produced their own Tareq reward. The gameplay follow-up ran again with the rival battle unplayed. Tareq now finishes his gift conversation and returns control. Speaking to him again reaches his original rival introduction on either route. The Sluice Ball sample survived a full pocket and could be claimed after making space. A save and cold boot retained the water route, and a disposable prior-build battery save entered the exchange with its existing field pickup and the quest unstarted. The player's battery file was not used.
 
 All 227 Osterra maps loaded with their expected map headers. This checks map loading, not every NPC or every possible campaign path.
 
