@@ -28,3 +28,24 @@ def apply(maps):
  town=m['Talclock'];town['scripts']=town['scripts'].replace('TALCLOCK$',r'TALCLOCK\pNight Shift at the ferry exchange.\nFive paces west of the Mart.$')
  t=m['Marlmills'];label='Marlmills_EventScript_Tareq::\n\tlock\n\tfaceplayer';assert label in t['scripts'];t['scripts']=t['scripts'].replace(label,label+'\n\tcall Night_Tareq')
  gym=m['GypsumwickGym'];label='GypsumwickGym_EventScript_OstLeader::';assert label in gym['scripts'];gym['scripts']=gym['scripts'].replace(label,label+'\n\tcall Night_Gym')
+
+def ward_post(m, scripts):
+ """Before the fourth badge, the aide meets the player on the public side of the checkpoint."""
+ if m['name'] != 'OsterraRoute5':
+  return scripts
+ m['object_events'].append(dict(graphics_id='OBJ_EVENT_GFX_SG_TAREQ',x=1,y=13,elevation=3,
+  movement_type='MOVEMENT_TYPE_FACE_UP',movement_range_x=0,movement_range_y=0,
+  trainer_type='TRAINER_TYPE_NONE',trainer_sight_or_berry_tree_id='0',
+  script='OsterraRoute5_WardPost',flag='FLAG_BADGE04_GET'))
+ return scripts + r"""
+OsterraRoute5_WardPost::
+	lock
+	faceplayer
+	call Night_Tareq
+	msgbox OsterraRoute5_WardPost_Text, MSGBOX_DEFAULT
+	release
+	end
+
+OsterraRoute5_WardPost_Text:
+	.string "TAREQ: The guards check badges.\nI just carry the ward post.\pLetters go through. Trainers,\nnot so much.$"
+"""

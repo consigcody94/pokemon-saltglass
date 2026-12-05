@@ -179,6 +179,9 @@ SiltbarrowTown_EventScript_Kid_Text:
 
 SiltbarrowTown_EventScript_TownSign::
 	msgbox SiltbarrowTown_EventScript_TownSign_Text, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x264, SiltbarrowTown_FieldNote_Done
+	msgbox SiltbarrowTown_FieldNote, MSGBOX_SIGN
+SiltbarrowTown_FieldNote_Done:
 	end
 
 SiltbarrowTown_EventScript_TownSign_Text:
@@ -288,3 +291,5 @@ SurveyBoard_Text_Count:
 SiltbarrowTown_EventScript_FieldSupply::
 	finditem ITEM_POTION
 	end
+SiltbarrowTown_FieldNote:
+	.string "Station kit: for bites on the\nballast. The porter keeps the\pspare dose under a sleeper.\pStart just outside the\nstation. Walk three steps\peast. Search the next tile\nahead.$"

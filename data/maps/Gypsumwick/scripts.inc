@@ -17,6 +17,9 @@ Gypsumwick_EventScript_Local2_Text:
 
 Gypsumwick_EventScript_Sign::
 	msgbox Gypsumwick_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x27B, Gypsumwick_FieldNote_Done
+	msgbox Gypsumwick_FieldNote, MSGBOX_SIGN
+Gypsumwick_FieldNote_Done:
 	end
 
 Gypsumwick_Text_Sign:
@@ -220,3 +223,5 @@ Gypsumwick_EventScript_Keeper_ruin_Text_NotYet:
 Gypsumwick_EventScript_FieldSupply::
 	finditem ITEM_MAX_REPEL
 	end
+Gypsumwick_FieldNote:
+	.string "Stage inventory: the Moon\nStone is real. The moon on the\pceiling is cardboard.\pStart just outside the Mart.\nWalk three steps south. Search\pthe next tile ahead.$"

@@ -17,6 +17,9 @@ Loamcut_EventScript_Local2_Text:
 
 Loamcut_EventScript_Sign::
 	msgbox Loamcut_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x274, Loamcut_FieldNote_Done
+	msgbox Loamcut_FieldNote, MSGBOX_SIGN
+Loamcut_FieldNote_Done:
 	end
 
 Loamcut_Text_Sign:
@@ -303,3 +306,5 @@ SurveyQuest7_Text_Done:
 Loamcut_EventScript_FieldSupply::
 	finditem ITEM_MAX_POTION
 	end
+Loamcut_FieldNote:
+	.string "Metalworkers' chalk mark: one\nsample coat for a trainer who\pknows where to look.\pStart just outside the Gym.\nWalk two steps west. Search\pthe next tile ahead.$"

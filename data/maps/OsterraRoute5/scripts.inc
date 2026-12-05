@@ -189,3 +189,14 @@ OsterraRoute5_Text_WildNoMon:
 OsterraRoute5_EventScript_FieldSupply::
 	finditem ITEM_HYPER_POTION
 	end
+
+OsterraRoute5_WardPost::
+	lock
+	faceplayer
+	call Night_Tareq
+	msgbox OsterraRoute5_WardPost_Text, MSGBOX_DEFAULT
+	release
+	end
+
+OsterraRoute5_WardPost_Text:
+	.string "TAREQ: The guards check badges.\nI just carry the ward post.\pLetters go through. Trainers,\nnot so much.$"

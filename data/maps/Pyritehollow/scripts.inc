@@ -17,6 +17,9 @@ Pyritehollow_EventScript_Local2_Text:
 
 Pyritehollow_EventScript_Sign::
 	msgbox Pyritehollow_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x276, Pyritehollow_FieldNote_Done
+	msgbox Pyritehollow_FieldNote, MSGBOX_SIGN
+Pyritehollow_FieldNote_Done:
 	end
 
 Pyritehollow_Text_Sign:
@@ -338,3 +341,5 @@ SurveyQuest8_Text_Done:
 Pyritehollow_EventScript_FieldSupply::
 	finditem ITEM_TIMER_BALL
 	end
+Pyritehollow_FieldNote:
+	.string "Assay office: one nugget\nmissing. The clerk blames the\pslope. The slope declined to\ncomment.\pStart just outside the Mart.\nWalk three steps east. Search\pthe next tile ahead.$"

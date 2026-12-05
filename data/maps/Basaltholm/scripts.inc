@@ -17,6 +17,9 @@ Basaltholm_EventScript_Local2_Text:
 
 Basaltholm_EventScript_Sign::
 	msgbox Basaltholm_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x27A, Basaltholm_FieldNote_Done
+	msgbox Basaltholm_FieldNote, MSGBOX_SIGN
+Basaltholm_FieldNote_Done:
 	end
 
 Basaltholm_Text_Sign:
@@ -142,3 +145,5 @@ Basaltholm_EventScript_Keeper_terapagos_Text_NotYet:
 Basaltholm_EventScript_FieldSupply::
 	finditem ITEM_NET_BALL
 	end
+Basaltholm_FieldNote:
+	.string "Net menders' ledger: one pearl\nunder the paving. Pay the\pfinder, not the gull.\pStart just outside the Mart.\nWalk three steps west. Search\pthe next tile ahead.$"

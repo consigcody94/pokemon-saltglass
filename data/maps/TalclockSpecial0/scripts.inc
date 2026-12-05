@@ -340,7 +340,7 @@ Night_Text22:
 Night_Text23:
 	.string "The brass locker holds a fishing\nfloat. Blue drips at the stage\psink mark Miriam's cloth.$"
 Night_Text24:
-	.string "You shoulder the water cans and\nmake the last delivery. Justin\phas chalked THANK YOU on the\nempties.$"
+	.string "You shoulder the water cans and\nmake the last delivery. Justin\phas chalked THANK YOU on the\nempties.\pThe return address is Route 5,\ncare of Tareq at the checkpoint.\pIf the road is open, try\nMarlmills.$"
 Night_Text25:
 	.string "Shift report: clinic line\nsteady. Stage crew signed for\planterns.$"
 Night_Text26:
@@ -354,7 +354,7 @@ Night_Text29:
 Night_Text30:
 	.string "The marquee blazes. Two full\ncans wait at dispatch, by the\popen ledger. Time to keep your\npromise.$"
 Night_Text31:
-	.string "The pump catches. A row of bulbs\ngoes out. Miriam raises a\plantern. Froslass bows to the\nlantern.$"
+	.string "The pump catches. A row of bulbs\ngoes out. Miriam raises a\plantern. Froslass bows to the\nlantern.\pA dispatch slip reads: Tareq\ncollects ward post at the Route\p5 checkpoint before it opens.\nAfterward, find him in\pMarlmills.$"
 Night_Text32:
 	.string "Unsigned switch order. Read both\nround gauges and the dispatch\pledger first.$"
 Night_Text33:

@@ -17,6 +17,9 @@ Drossmouth_EventScript_Local2_Text:
 
 Drossmouth_EventScript_Sign::
 	msgbox Drossmouth_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x279, Drossmouth_FieldNote_Done
+	msgbox Drossmouth_FieldNote, MSGBOX_SIGN
+Drossmouth_FieldNote_Done:
 	end
 
 Drossmouth_Text_Sign:
@@ -213,3 +216,5 @@ Drossmouth_EventScript_Stone_terapagos_Text_Open:
 Drossmouth_EventScript_FieldSupply::
 	finditem ITEM_DUSK_BALL
 	end
+Drossmouth_FieldNote:
+	.string "Grave tender's note: the tag\nis for a living traveler.\pLeave the offerings alone.\pStart just outside the Mart.\nWalk three steps south. Search\pthe next tile ahead.$"

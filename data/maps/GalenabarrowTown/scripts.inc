@@ -17,6 +17,9 @@ GalenabarrowTown_EventScript_Woman_Text:
 
 GalenabarrowTown_EventScript_TownSign::
 	msgbox GalenabarrowTown_EventScript_TownSign_Text, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x267, GalenabarrowTown_FieldNote_Done
+	msgbox GalenabarrowTown_FieldNote, MSGBOX_SIGN
+GalenabarrowTown_FieldNote_Done:
 	end
 
 GalenabarrowTown_EventScript_TownSign_Text:
@@ -117,3 +120,5 @@ SurveyQuest2_Text_Done:
 GalenabarrowTown_EventScript_FieldSupply::
 	finditem ITEM_ESCAPE_ROPE
 	end
+GalenabarrowTown_FieldNote:
+	.string "Miner's tally: rope at the\nseam mouth. A spare Great Ball\pfell off the last shop order.\pStart just outside the Mart.\nWalk three steps east. Search\pthe next tile ahead.$"

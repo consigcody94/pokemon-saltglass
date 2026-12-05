@@ -17,6 +17,9 @@ Marlmills_EventScript_Local2_Text:
 
 Marlmills_EventScript_Sign::
 	msgbox Marlmills_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x270, Marlmills_FieldNote_Done
+	msgbox Marlmills_FieldNote, MSGBOX_SIGN
+Marlmills_FieldNote_Done:
 	end
 
 Marlmills_Text_Sign:
@@ -234,3 +237,5 @@ SurveyQuest6_Text_Done:
 Marlmills_EventScript_FieldSupply::
 	finditem ITEM_MAGNET
 	end
+Marlmills_FieldNote:
+	.string "Ward night book: keep one Max\nEther in reserve. The day\pshift keeps moving the key.\pStart just outside the Center.\nWalk three steps east. Search\pthe next tile ahead.$"

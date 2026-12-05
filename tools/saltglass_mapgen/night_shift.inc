@@ -175,7 +175,7 @@ Night_PropertyHall:
 ! The brass locker holds a fishing float. Blue drips at the stage sink mark Miriam's cloth.
 	goto Night_Bye
 Night_Carry:
-! You shoulder the water cans and make the last delivery. Justin has chalked THANK YOU on the empties.
+! You shoulder the water cans and make the last delivery. Justin has chalked THANK YOU on the empties.|The return address is Route 5, care of Tareq at the checkpoint. If the road is open, try Marlmills.
 	setvar VAR_NIGHT_POWER, 2
 	playse SE_SUCCESS
 	goto Night_Bye
@@ -219,7 +219,7 @@ Night_Pump:
 	playse SE_SWITCH
 	setmetatile 11, 4, @DIM@, FALSE
 	special DrawWholeMapView
-! The pump catches. A row of bulbs goes out. Miriam raises a lantern. Froslass bows to the lantern.
+! The pump catches. A row of bulbs goes out. Miriam raises a lantern. Froslass bows to the lantern.|A dispatch slip reads: Tareq collects ward post at the Route 5 checkpoint before it opens. Afterward, find him in Marlmills.
 	goto Night_Bye
 Night_Check:
 ! Unsigned switch order. Read both round gauges and the dispatch ledger first.

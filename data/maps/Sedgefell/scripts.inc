@@ -17,6 +17,9 @@ Sedgefell_EventScript_Local2_Text:
 
 Sedgefell_EventScript_Sign::
 	msgbox Sedgefell_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x272, Sedgefell_FieldNote_Done
+	msgbox Sedgefell_FieldNote, MSGBOX_SIGN
+Sedgefell_FieldNote_Done:
 	end
 
 Sedgefell_Text_Sign:
@@ -152,3 +155,5 @@ Sedgefell_EventScript_TareqMap_Text_Busy:
 Sedgefell_EventScript_FieldSupply::
 	finditem ITEM_ICE_HEAL
 	end
+Sedgefell_FieldNote:
+	.string "Cold stores: the ice that will\nnot melt stays OUTSIDE the\pCenter. We learned that one.\pStart just outside the Center.\nWalk three steps south. Search\pthe next tile ahead.$"

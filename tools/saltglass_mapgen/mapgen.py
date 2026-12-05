@@ -159,9 +159,13 @@ def write_map(spec):
     os.makedirs(d, exist_ok=True)
     m = build_map(spec)
     supply = field_supplies.place(m)
+    from night_shift import ward_post
+    scripts = ward_post(m, spec.get("scripts", f"{spec['name']}_MapScripts::\n\t.byte 0\n") + supply)
+    from street_life import finish
+    scripts = finish(m, scripts)
     dump(os.path.join(d, "map.json"), m)
     with open(os.path.join(d, "scripts.inc"), "w") as f:
-        f.write(spec.get("scripts", f"{spec['name']}_MapScripts::\n\t.byte 0\n") + supply)
+        f.write(scripts)
     # remove stale generated files from a previous run so the build regenerates them
     for stale in ("header.inc", "events.inc", "connections.inc"):
         p = os.path.join(d, stale)

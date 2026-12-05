@@ -17,6 +17,9 @@ CobaltreachTown_EventScript_Woman_Text:
 
 CobaltreachTown_EventScript_TownSign::
 	msgbox CobaltreachTown_EventScript_TownSign_Text, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x26A, CobaltreachTown_FieldNote_Done
+	msgbox CobaltreachTown_FieldNote, MSGBOX_SIGN
+CobaltreachTown_FieldNote_Done:
 	end
 
 CobaltreachTown_EventScript_TownSign_Text:
@@ -103,3 +106,5 @@ SurveyQuest3_Text_Done:
 CobaltreachTown_EventScript_FieldSupply::
 	finditem ITEM_GREAT_BALL
 	end
+CobaltreachTown_FieldNote:
+	.string "Hall lost property: an Ether\nrolled out of the examiner's\pbag. Nobody saw a thing.\nEverybody signed the slip.\pStart just outside the hall.\nWalk three steps west. Search\pthe next tile ahead.$"

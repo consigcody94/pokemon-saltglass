@@ -17,6 +17,9 @@ PellucidHall_EventScript_Local2_Text:
 
 PellucidHall_EventScript_Sign::
 	msgbox PellucidHall_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x278, PellucidHall_FieldNote_Done
+	msgbox PellucidHall_FieldNote, MSGBOX_SIGN
+PellucidHall_FieldNote_Done:
 	end
 
 PellucidHall_Text_Sign:
@@ -94,3 +97,5 @@ PellucidHall_EventScript_Stone_time_Text_Open:
 PellucidHall_EventScript_FieldSupply::
 	finditem ITEM_LUXURY_BALL
 	end
+PellucidHall_FieldNote:
+	.string "League provisioner: one last\nPP Up for the climb. It is in\pthe public cache, not for\nsale.\pStart just outside the Center.\nWalk three steps east. Search\pthe next tile ahead.$"

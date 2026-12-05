@@ -150,8 +150,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 12,
-      "y": 13,
+      "x": 22,
+      "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -232,7 +232,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 37,
+      "x": 47,
       "y": 26,
       "elevation": 3,
       "item": "ITEM_MAX_ETHER",

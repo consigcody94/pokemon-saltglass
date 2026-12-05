@@ -17,6 +17,9 @@ Sedgelanding_EventScript_Local2_Text:
 
 Sedgelanding_EventScript_Sign::
 	msgbox Sedgelanding_Text_Sign, MSGBOX_SIGN
+	goto_if_set FLAG_UNUSED_0x26E, Sedgelanding_FieldNote_Done
+	msgbox Sedgelanding_FieldNote, MSGBOX_SIGN
+Sedgelanding_FieldNote_Done:
 	end
 
 Sedgelanding_Text_Sign:
@@ -201,3 +204,5 @@ SurveyQuest5_Text_Done:
 Sedgelanding_EventScript_FieldSupply::
 	finditem ITEM_FULL_HEAL
 	end
+Sedgelanding_FieldNote:
+	.string "Seed exchange: a gardener left\none Miracle Seed for the next\ppair of muddy boots.\pStart just outside the Mart.\nWalk three steps east. Search\pthe next tile ahead.$"
